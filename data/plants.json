@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Rose",
+    "price": 120,
+    "stock": 15
+  },
+  {
+    "id": 2,
+    "name": "Tulsi",
+    "price": 60,
+    "stock": 30
+  },
+  {
+    "id": 3,
+    "name": "Money Plant",
+    "price": 80,
+    "stock": 10
+  }
+]

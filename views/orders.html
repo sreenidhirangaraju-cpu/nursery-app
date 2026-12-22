@@ -1,0 +1,45 @@
+
+<h2>Customer Orders 📦</h2>
+
+<div ng-if="orders.length === 0">
+    <p>No orders placed yet.</p>
+</div>
+
+<ul>
+    <li ng-repeat="o in orders">
+
+        <h3>Order {{$index + 1}}</h3>
+
+        <p><strong>Customer:</strong> {{ o.customer }}</p>
+
+        <p><strong>Phone:</strong> {{ o.phone }}</p>
+
+        <p><strong>Address:</strong> {{ o.address }}</p>
+
+        <p>
+            <strong>Delivery Date:</strong>
+            {{ o.date | date:'dd MMM yyyy' }}
+        </p>
+
+        <p><strong>Total:</strong> Rs. {{ o.total }}</p>
+
+        <p><strong>Items:</strong></p>
+
+        <ul>
+            <li ng-repeat="item in o.items">
+                {{ item.name }} - Rs. {{ item.price }}
+            </li>
+        </ul>
+
+        <label>Order Status:</label>
+
+        <select ng-model="o.status">
+            <option>Pending</option>
+            <option>Dispatched</option>
+            <option>Delivered</option>
+        </select>
+
+        <hr>
+
+    </li>
+</ul>

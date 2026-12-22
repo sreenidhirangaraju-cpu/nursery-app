@@ -1,0 +1,50 @@
+
+<h2>Checkout</h2>
+
+<form name="orderForm" ng-submit="placeOrder()" novalidate>
+
+    <label>Name:</label>
+    <input type="text"
+           name="custName"
+           ng-model="order.name"
+           required>
+
+    <p ng-show="orderForm.custName.$touched && orderForm.custName.$invalid">
+        Name is required.
+    </p>
+
+    <br>
+
+    <label>Phone (10 digits):</label>
+    <input type="text"
+           name="custPhone"
+           ng-model="order.phone"
+           ng-pattern="/^[0-9]{10}$/"
+           required>
+
+    <p ng-show="orderForm.custPhone.$touched && orderForm.custPhone.$invalid">
+        Enter a valid 10-digit phone number.
+    </p>
+
+    <br>
+
+    <label>Address:</label>
+    <textarea name="custAddress"
+              ng-model="order.address"
+              required></textarea>
+
+    <br><br>
+
+    <label>Delivery date:</label>
+    <input type="date"
+           name="deliveryDate"
+           ng-model="order.date"
+           required>
+
+    <br><br>
+
+    <button type="submit" ng-disabled="orderForm.$invalid">
+        Place order
+    </button>
+
+</form>

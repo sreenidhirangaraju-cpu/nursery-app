@@ -1,11 +1,55 @@
+
 <!DOCTYPE html>
-<html>
+<html ng-app="nurseryApp">
+
 <head>
-  <meta charset="UTF-8">
-  <title>Online Nursery</title>
+    <meta charset="UTF-8">
+    <title>Online Nursery</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <!-- AngularJS Routing -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+
+    <!-- Application JavaScript -->
+    <script src="app.js"></script>
 </head>
-<body>
-  <h1>Welcome to the Online Nursery</h1>
-  <p>My first page works!</p>
+
+<body ng-controller="CatalogController">
+
+    <h1>Welcome to the Online Nursery 🌱</h1>
+
+    <div class="container">
+
+        <!-- Navigation Menu -->
+        <div class="card">
+            <nav>
+                <a href="#!/catalog">Catalog</a> |
+                <a href="#!/checkout">Checkout</a> |
+                <a href="#!/orders">Orders</a>
+            </nav>
+        </div>
+
+        <!-- Shopping Cart Summary -->
+        <div class="card">
+            <h2>Shopping Cart</h2>
+
+            <p>Items: {{ cart.length }}</p>
+
+            <p class="cart-total">
+                Total: Rs. {{ total() }}
+            </p>
+        </div>
+
+        <!-- Separate Pages Display Here -->
+        <div class="card">
+            <div ng-view></div>
+        </div>
+
+    </div>
+
 </body>
 </html>
