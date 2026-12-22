@@ -1,52 +1,67 @@
 
 <!DOCTYPE html>
 <html ng-app="nurseryApp">
-
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>Online Nursery</title>
 
     <link rel="stylesheet" href="css/style.css">
 
-    <!-- AngularJS -->
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
 
-    <!-- AngularJS Routing -->
     <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
 
-    <!-- Application JavaScript -->
     <script src="app.js"></script>
 </head>
 
-<body ng-controller="CatalogController">
+<body>
 
-    <h1>Welcome to the Online Nursery 🌱</h1>
+    <h1>🌿 Online Nursery</h1>
+
+    <nav class="nav">
+        <a href="#!/catalog">Catalog</a>
+        <a href="#!/checkout">Checkout</a>
+        <a href="#!/orders">Orders</a>
+    </nav>
 
     <div class="container">
 
-        <!-- Navigation Menu -->
-        <div class="card">
-            <nav>
-                <a href="#!/catalog">Catalog</a> |
-                <a href="#!/checkout">Checkout</a> |
-                <a href="#!/orders">Orders</a>
-            </nav>
-        </div>
+        <div ng-view></div>
 
-        <!-- Shopping Cart Summary -->
-        <div class="card">
-            <h2>Shopping Cart</h2>
+        <div class="card" ng-controller="CartController">
 
-            <p>Items: {{ cart.length }}</p>
+            <h2>🛒 Your Cart</h2>
+
+            <p ng-if="cart.length === 0">
+                Your cart is empty.
+            </p>
+
+            <ul>
+                <li ng-repeat="item in cart">
+
+                    {{ item.name }} —
+                    Rs. {{ item.price }} × {{ item.qty }}
+                    = Rs. {{ item.price * item.qty }}
+
+                    <button class="qty-btn"
+                            ng-click="changeQty(item, -1)">
+                        −
+                    </button>
+
+                    <button class="qty-btn"
+                            ng-click="changeQty(item, 1)">
+                        +
+                    </button>
+
+                </li>
+            </ul>
 
             <p class="cart-total">
                 Total: Rs. {{ total() }}
             </p>
-        </div>
 
-        <!-- Separate Pages Display Here -->
-        <div class="card">
-            <div ng-view></div>
         </div>
 
     </div>

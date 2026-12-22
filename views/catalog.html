@@ -1,30 +1,33 @@
 
-<h2>Available Plants 🌱</h2>
+<div class="card">
+    <h2>🌱 Available Plants</h2>
 
-<input type="text"
-       ng-model="search"
-       placeholder="Search plants">
+    <input type="text"
+           ng-model="search"
+           placeholder="Search plants...">
 
-<ul>
-    <li class="plant-row"
-        ng-repeat="plant in plants | filter:search">
+    <p ng-if="plants.length === 0">
+        Loading plants...
+    </p>
 
-        <div>
-            <strong>{{ plant.name }}</strong>
-            <p>Price: Rs. {{ plant.price }}</p>
-            <p>Available Stock: {{ plant.stock }}</p>
-        </div>
+    <ul>
+        <li class="plant-row"
+            ng-repeat="plant in plants | filter:search">
 
-        <button ng-click="addToCart(plant)"
-                ng-disabled="plant.stock === 0">
+            <span>
+                <strong>{{ plant.name }}</strong>
+                — Rs. {{ plant.price }}
 
-            Add to Cart
+                <span ng-class="plant.stock > 0 ? 'in-stock' : 'out-stock'">
+                    ({{ plant.stock > 0 ? plant.stock + ' in stock' : 'Out of stock' }})
+                </span>
+            </span>
 
-        </button>
+            <button ng-click="addToCart(plant)"
+                    ng-disabled="plant.stock == 0">
+                Add to cart
+            </button>
 
-    </li>
-</ul>
-
-<p ng-if="plants.length === 0">
-    Loading plants...
-</p>
+        </li>
+    </ul>
+</div>

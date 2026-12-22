@@ -1,50 +1,101 @@
 
-<h2>Checkout</h2>
+<div class="card">
 
-<form name="orderForm" ng-submit="placeOrder()" novalidate>
+    <h2>🧾 Customer Checkout</h2>
 
-    <label>Name:</label>
-    <input type="text"
-           name="custName"
-           ng-model="order.name"
-           required>
+    <form name="orderForm"
+          ng-submit="placeOrder()"
+          novalidate>
 
-    <p ng-show="orderForm.custName.$touched && orderForm.custName.$invalid">
-        Name is required.
-    </p>
+        <!-- Customer Name -->
+        <div class="form-group">
+            <label>Customer Name</label>
 
-    <br>
+            <input type="text"
+                   name="customerName"
+                   ng-model="order.name"
+                   placeholder="Enter your name"
+                   required>
 
-    <label>Phone (10 digits):</label>
-    <input type="text"
-           name="custPhone"
-           ng-model="order.phone"
-           ng-pattern="/^[0-9]{10}$/"
-           required>
+            <p class="error"
+               ng-if="orderForm.customerName.$touched &&
+                      orderForm.customerName.$invalid">
+                Customer name is required.
+            </p>
+        </div>
 
-    <p ng-show="orderForm.custPhone.$touched && orderForm.custPhone.$invalid">
-        Enter a valid 10-digit phone number.
-    </p>
+        <!-- Phone Number -->
+        <div class="form-group">
+            <label>Phone Number</label>
 
-    <br>
+            <input type="tel"
+                   name="phone"
+                   ng-model="order.phone"
+                   placeholder="Enter 10-digit phone number"
+                   ng-pattern="/^[0-9]{10}$/"
+                   maxlength="10"
+                   required>
 
-    <label>Address:</label>
-    <textarea name="custAddress"
-              ng-model="order.address"
-              required></textarea>
+            <p class="error"
+               ng-if="orderForm.phone.$touched &&
+                      orderForm.phone.$invalid">
+                Please enter a valid 10-digit phone number.
+            </p>
+        </div>
 
-    <br><br>
+        <!-- Delivery Address -->
+        <div class="form-group">
+            <label>Delivery Address</label>
 
-    <label>Delivery date:</label>
-    <input type="date"
-           name="deliveryDate"
-           ng-model="order.date"
-           required>
+            <textarea name="address"
+                      ng-model="order.address"
+                      placeholder="Enter your complete delivery address"
+                      rows="4"
+                      required>
+            </textarea>
 
-    <br><br>
+            <p class="error"
+               ng-if="orderForm.address.$touched &&
+                      orderForm.address.$invalid">
+                Delivery address is required.
+            </p>
+        </div>
 
-    <button type="submit" ng-disabled="orderForm.$invalid">
-        Place order
-    </button>
+        <!-- Delivery Date -->
+        <div class="form-group">
+            <label>Delivery Date</label>
 
-</form>
+            <input type="date"
+                   name="date"
+                   ng-model="order.date"
+                   required>
+
+            <p class="error"
+               ng-if="orderForm.date.$touched &&
+                      orderForm.date.$invalid">
+                Please select a delivery date.
+            </p>
+        </div>
+
+        <!-- Order Total -->
+        <div class="form-group">
+            <h3>
+                Total Amount: Rs. {{ total() }}
+            </h3>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit"
+                ng-disabled="orderForm.$invalid || cart.length === 0">
+
+            Place Order
+
+        </button>
+
+        <p ng-if="cart.length === 0">
+            Your cart is empty. Please add plants before checkout.
+        </p>
+
+    </form>
+
+</div>
